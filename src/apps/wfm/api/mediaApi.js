@@ -33,7 +33,8 @@ const BASE = '/api/wfm/media';
 // Mirrors shared/utils/api.js's own BASE_URL fallback — duplicated here
 // (rather than imported) because api.js doesn't export it, and this is the
 // one place that needs a raw (non-JSON) fetch for binary content.
-const RAW_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+const RAW_BASE_URL = process.env.REACT_APP_API_URL || 'http://10.48.136.151:6402';
+// const RAW_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
 
 /** Upload a new attachment. documentType examples: METER_PHOTO, KYC_DOCUMENT, GST_CERTIFICATE, etc — your own convention. */
 function upload(entityType, entityId, documentType, description, file) {

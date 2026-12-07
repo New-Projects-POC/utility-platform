@@ -1,5 +1,5 @@
-// const BASE_URL = process.env.REACT_APP_API_URL || 'http://10.48.136.151:6402';
-const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+const BASE_URL = process.env.REACT_APP_API_URL || 'http://10.48.136.151:6402';
+// const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
 
 
 export const TokenStore = {
