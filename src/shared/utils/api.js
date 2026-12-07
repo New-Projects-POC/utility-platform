@@ -26,7 +26,10 @@ function flushQueue(err, token) {
 
 async function request(path, options = {}) {
   const url = `${BASE_URL}${path}`;
-  const headers = { 'Content-Type': 'application/json', ...options.headers };
+  // Don't force a JSON content-type for FormData bodies (file uploads) —
+  // the browser needs to set its own multipart boundary.
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
+  const headers = { ...(isFormData ? {} : { 'Content-Type': 'application/json' }), ...options.headers };
   const token = TokenStore.getAccess();
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
@@ -75,6 +78,8 @@ export const api = {
   put:    (path, body, opts = {}) => request(path, { method: 'PUT', body: JSON.stringify(body), ...opts }),
   patch:  (path, body, opts = {}) => request(path, { method: 'PATCH', body: JSON.stringify(body), ...opts }),
   delete: (path, opts = {}) => request(path, { method: 'DELETE', ...opts }),
+  // Multipart file upload — pass a FormData instance as `formData`.
+  upload: (path, formData, opts = {}) => request(path, { method: 'POST', body: formData, ...opts }),
 };
 
 export const authApi = {
