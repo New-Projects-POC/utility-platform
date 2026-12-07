@@ -124,7 +124,6 @@ function SvgDonut({ data, centerValue, centerLabel, centerColor, size=100 }) {
           const pct    = d.value/total;
           const finalDash = mounted ? pct*circ : 0;
           const thisDash  = hovered===i ? finalDash*1.0 : finalDash;
-          const gap       = hovered===i ? circ-finalDash-2 : circ-finalDash;
           const thisOffset= -offset*circ;
           const scale     = hovered===i ? 1.06 : 1;
           offset+=pct;

@@ -145,7 +145,8 @@ function TrendChart({ datasets, labels, height = 158 }) {
 function HorizBar({ label, value, max, color, rank }) {
   const [on, setOn] = useState(false);
   const [hov, setHov] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setOn(true), 100 + rank * 55); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setOn(true), 100 + rank * 55); return () => clearTimeout(t); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const pct = max > 0 ? (value / max) * 100 : 0;
   return (
     <div style={{ marginBottom: 11 }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>

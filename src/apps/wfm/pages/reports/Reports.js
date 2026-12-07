@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import WfmDataTable from '../../components/WfmDataTable';
-import WfmModal, { Field, TextInput } from '../../components/WfmModal';
 
 const TYPE_META = {
   consumer: { label: 'Consumer Meter',  color: '#1a6bff' },
@@ -91,8 +90,6 @@ export function ApprovalReport({ meterType = 'consumer' }) {
 export function RejectionReport({ meterType = 'consumer' }) {
   const meta = TYPE_META[meterType];
   const [data, setData] = useState(() => mkReportData('REJECTED').filter(r => r.meterType === meterType.toUpperCase()));
-  const [rejectModal, setRejectModal] = useState(null);
-  const [reason, setReason] = useState('');
   const [toast, setToast] = useState('');
 
   const showToast = (m) => { setToast(m); setTimeout(() => setToast(''), 3000); };
